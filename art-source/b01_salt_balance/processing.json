@@ -1,0 +1,86 @@
+{
+  "chroma": "#ff00ff",
+  "original_dimensions": [
+    1254,
+    1254
+  ],
+  "registration": [
+    44,
+    41,
+    1209,
+    1206
+  ],
+  "edge_cleaned_samples": 8879,
+  "visible": 7861,
+  "mask_parts_8": 1,
+  "footprint_bottom": 90,
+  "palette": 48,
+  "dithering": false,
+  "alignment_before": {
+    "active": [
+      54,
+      40,
+      1199,
+      1205
+    ],
+    "outside_pct": 4.647,
+    "outside_p99_px": 0.275,
+    "alpha_contour_to_detail_p90_px": 0.194
+  },
+  "normal_direction": {
+    "X": 0.23163,
+    "Y": 0.26839
+  },
+  "material_pixels": {
+    "stone": 3207,
+    "iron": 1796,
+    "glass": 39,
+    "brass": 2819
+  },
+  "outputs": {
+    "albedo": "6ce8811eadcffab5493dc6a9f762782c33a88d1cab59e8565910878b561f1b80",
+    "mask": "be872512e90187f71f41e1b41d534689c1f40edef343fcea9f7319166397a4f7",
+    "normal": "10a26d2d2e1c65a2dabd6b49622a67a58e217e35de37e8ac9e958f5ee8a32683",
+    "roughness": "335c47190cfeeb021011f119693a0fd1cc653f95287e393e14d280ad0e53d603",
+    "specular": "487f6afea1d71a95c97adc8ad76e548cfe709f935fa95fe5eacb71a5780b6ddc",
+    "emissive": "b1d35ac8c01d6b1a5141b71fb024c5eef980b0d0ba0243d8e1c81cea8a95f2cb"
+  },
+  "sources": {
+    "ts01": {
+      "raw_sha256": "d5039e5e4fe8ea6acbd2d16dd02864cee936b8db54e43703559d809fa674ad5b",
+      "prompt_sha256": "84a69a58e630ce4d85f6ca739e1ad6c0b77c9fd7133f144e8083d8b9cdb016dd",
+      "references": [
+        [
+          "01_master_turnaround_sheet.jpg",
+          "e28dc7dbc16b67812d33c7a8151329e31240916ff14c44b89da584a8592fee34"
+        ],
+        [
+          "B01_A.png",
+          "01c88f36d1a9266fdbf155928e999f3f074a3cacd8306cc4b76e73ba25c5a396"
+        ],
+        [
+          "b01_bell/albedo.png",
+          "cf6925a9efa4b107edb540065edacbd1299741543db06e020f0ab94a36ce43cf"
+        ]
+      ]
+    },
+    "ts01normal": {
+      "raw_sha256": "56b77e85bda1cf3915670bb74f9bc5c97d656d8b1e262b66c92a8478ac47a076",
+      "prompt_sha256": "d0d1b163b42cc4ed510f1decba45c86ec84321224750bc1a95cc71c734f9ca82",
+      "references": [
+        [
+          "ts01.png",
+          "d5039e5e4fe8ea6acbd2d16dd02864cee936b8db54e43703559d809fa674ad5b"
+        ],
+        [
+          "b01_bell/normal.png",
+          "121ba73b8109115c8efc438d6679acc70b3d6556bac9c6743aed6ec6b53448e1"
+        ],
+        [
+          "01_master_turnaround_sheet.jpg",
+          "e28dc7dbc16b67812d33c7a8151329e31240916ff14c44b89da584a8592fee34"
+        ]
+      ]
+    }
+  }
+}
