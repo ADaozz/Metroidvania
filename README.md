@@ -1,0 +1,21 @@
+# 第九声钟 / The Ninth Knell: Movement Starter
+
+A standalone Godot 4.7.2 movement room with the existing cathedral scene, C01 character rig and production run/brake code. This is a movement starter, not the full game or the combat prototype.
+
+## Run
+
+1. In Godot 4.7.2, import this folder's `project.godot` and let Godot import its asset sources.
+2. Open and run the project (F6 runs the opened main scene; F5 runs the configured main scene). The main scene is `MovementStage.tscn`; it uses Compatibility rendering.
+3. **A / D** or **Left / Right** to move. Release to brake according to entry speed. **Q** turns in place or queues a turn after braking. This starter does not include jump or combat controls.
+
+The simulation runs at 60 ticks per second. Full-speed movement is 312 px/s and the normal full-speed brake covers 23 px when the room boundary permits it. Short releases taper the distance using entry speed, rather than causing an acceleration on release.
+
+## What is included
+
+- `RunCycle.gd`: approved R9e production locomotion, including the R9c pace and brake changes plus the short-press correction.
+- `Movement.gd` and `MovementStage.gd`: stripped movement-only controller and main scene. No enemy, combat or experimental move module is loaded.
+- `Puppet.gd`, `Binding.gd`, character parts and `parts/skin.json`: existing 45-bone C01 rig with the wardrobe and visible scabbard/holster attachments. The shared rig initializes those attachment slots and their textures as part of the baseline silhouette; there is no combat input or attack controller.
+- `Nave.gd`, `Atmos.gd`, `LanternPlan.gd`, `Art.gd`, the pruned catalog and required texture maps: the fixed cathedral room, stage layers, supports and practical lighting. Only the registered runtime images are included; unconsumed height/roughness maps and combat art are excluded.
+- Two footstep WAVs, corresponding import settings, and the animation standard at `docs/2D_ANIMATION_STANDARD.md`.
+
+For source and license notes, see [ASSET-NOTICE.md](ASSET-NOTICE.md). `ASSET-SHA256SUMS.txt` records packaged asset bytes.
