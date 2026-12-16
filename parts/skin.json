@@ -1,0 +1,506 @@
+{
+ "Ribbon": {
+  "name": "Ribbon",
+  "mode": "mane",
+  "z": 1,
+  "rect": [
+   37,
+   25,
+   82,
+   77
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 543,
+  "uv": [
+   3,
+   3
+  ]
+ },
+ "Hat": {
+  "name": "Hat",
+  "mode": "head",
+  "z": 14,
+  "rect": [
+   69,
+   7,
+   112,
+   31
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 408,
+  "uv": [
+   169,
+   3
+  ]
+ },
+ "Face": {
+  "name": "Face",
+  "mode": "head",
+  "z": 13,
+  "rect": [
+   78,
+   23,
+   101,
+   40
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 223,
+  "uv": [
+   335,
+   3
+  ]
+ },
+ "Ermine": {
+  "name": "Ermine",
+  "mode": "fur",
+  "z": 11,
+  "rect": [
+   96,
+   36,
+   112,
+   60
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 174,
+  "uv": [
+   501,
+   3
+  ]
+ },
+ "GloveA": {
+  "name": "GloveA",
+  "mode": "handA",
+  "z": 20,
+  "rect": [
+   66,
+   81,
+   76,
+   95
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 76,
+  "uv": [
+   667,
+   3
+  ]
+ },
+ "GloveB": {
+  "name": "GloveB",
+  "mode": "handB",
+  "z": 12,
+  "rect": [
+   107,
+   80,
+   116,
+   93
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 55,
+  "uv": [
+   3,
+   169
+  ]
+ },
+ "Shawl": {
+  "name": "Shawl",
+  "mode": "armA",
+  "z": 15,
+  "rect": [
+   65,
+   37,
+   87,
+   63
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 329,
+  "uv": [
+   169,
+   169
+  ]
+ },
+ "SleeveA": {
+  "name": "SleeveA",
+  "mode": "armA",
+  "z": 16,
+  "rect": [
+   66,
+   61,
+   80,
+   83
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 170,
+  "uv": [
+   335,
+   169
+  ]
+ },
+ "SleeveB": {
+  "name": "SleeveB",
+  "mode": "armB",
+  "z": 5,
+  "rect": [
+   101,
+   56,
+   115,
+   84
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 126,
+  "uv": [
+   501,
+   169
+  ]
+ },
+ "Clasp": {
+  "name": "Clasp",
+  "mode": "jewel",
+  "z": 12,
+  "rect": [
+   83,
+   41,
+   88,
+   53
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 24,
+  "uv": [
+   667,
+   169
+  ]
+ },
+ "Mantle": {
+  "name": "Mantle",
+  "mode": "cloth",
+  "z": 0,
+  "rect": [
+   33,
+   35,
+   98,
+   150
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 3126,
+  "uv": [
+   3,
+   335
+  ]
+ },
+ "StockingB": {
+  "name": "StockingB",
+  "mode": "legB",
+  "z": 3,
+  "rect": [
+   93,
+   77,
+   126,
+   161
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 785,
+  "uv": [
+   169,
+   335
+  ]
+ },
+ "StockingA": {
+  "name": "StockingA",
+  "mode": "legA",
+  "z": 4,
+  "rect": [
+   57,
+   76,
+   93,
+   161
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 835,
+  "uv": [
+   335,
+   335
+  ]
+ },
+ "Couture": {
+  "name": "Couture",
+  "mode": "torso",
+  "z": 8,
+  "rect": [
+   79,
+   32,
+   107,
+   87
+  ],
+  "src": "F0 idle",
+  "base": true,
+  "texels": 1087,
+  "uv": [
+   501,
+   335
+  ]
+ },
+ "Quarter": {
+  "name": "Quarter",
+  "mode": "head",
+  "z": 14,
+  "rect": [
+   72,
+   7,
+   111,
+   40
+  ],
+  "src": "turn.png:local-angle",
+  "base": false,
+  "texels": 573,
+  "uv": [
+   667,
+   335
+  ]
+ },
+ "Front": {
+  "name": "Front",
+  "mode": "head",
+  "z": 14,
+  "rect": [
+   73,
+   7,
+   109,
+   40
+  ],
+  "src": "turn.png:local-angle",
+  "base": false,
+  "texels": 587,
+  "uv": [
+   3,
+   501
+  ]
+ },
+ "Rear": {
+  "name": "Rear",
+  "mode": "head",
+  "z": 14,
+  "rect": [
+   73,
+   7,
+   108,
+   40
+  ],
+  "src": "turn.png:local-angle",
+  "base": false,
+  "texels": 540,
+  "uv": [
+   169,
+   501
+  ]
+ },
+ "PanelFront": {
+  "name": "PanelFront",
+  "mode": "torso",
+  "z": 8,
+  "rect": [
+   76,
+   34,
+   108,
+   87
+  ],
+  "src": "turn.png:local-angle",
+  "base": false,
+  "texels": 1058,
+  "uv": [
+   335,
+   501
+  ]
+ },
+ "PanelBack": {
+  "name": "PanelBack",
+  "mode": "torso",
+  "z": 8,
+  "rect": [
+   76,
+   34,
+   108,
+   87
+  ],
+  "src": "turn.png:local-angle",
+  "base": false,
+  "texels": 1061,
+  "uv": [
+   501,
+   501
+  ]
+ },
+ "Lining": {
+  "name": "Lining",
+  "mode": "cloth",
+  "z": -1,
+  "rect": [
+   54,
+   42,
+   94,
+   123
+  ],
+  "src": "turn.png:reserve",
+  "base": true,
+  "texels": 1639,
+  "uv": [
+   667,
+   501
+  ]
+ },
+ "SeamA": {
+  "name": "SeamA",
+  "mode": "armA",
+  "z": 14,
+  "rect": [
+   65,
+   39,
+   87,
+   85
+  ],
+  "src": "sleeves.png:elbow overlap",
+  "base": false,
+  "texels": 432,
+  "uv": [
+   3,
+   667
+  ]
+ },
+ "StockingFrontA": {
+  "name": "StockingFrontA",
+  "mode": "legA",
+  "z": 4,
+  "rect": [
+   60,
+   76,
+   93,
+   161
+  ],
+  "src": "sleeves.png:local ankle | C01 leg",
+  "base": false,
+  "texels": 803,
+  "uv": [
+   169,
+   667
+  ]
+ },
+ "StockingQuarterA": {
+  "name": "StockingQuarterA",
+  "mode": "legA",
+  "z": 4,
+  "rect": [
+   60,
+   76,
+   93,
+   161
+  ],
+  "src": "sleeves.png:local ankle | C01 leg",
+  "base": false,
+  "texels": 823,
+  "uv": [
+   335,
+   667
+  ]
+ },
+ "SeamB": {
+  "name": "SeamB",
+  "mode": "armB",
+  "z": 5,
+  "rect": [
+   95,
+   39,
+   114,
+   85
+  ],
+  "src": "sleeves.png:elbow overlap",
+  "base": false,
+  "texels": 367,
+  "uv": [
+   501,
+   667
+  ]
+ },
+ "StockingFrontB": {
+  "name": "StockingFrontB",
+  "mode": "legB",
+  "z": 3,
+  "rect": [
+   93,
+   77,
+   119,
+   161
+  ],
+  "src": "sleeves.png:local ankle | C01 leg",
+  "base": false,
+  "texels": 721,
+  "uv": [
+   667,
+   667
+  ]
+ },
+ "StockingQuarterB": {
+  "name": "StockingQuarterB",
+  "mode": "legB",
+  "z": 3,
+  "rect": [
+   93,
+   77,
+   123,
+   161
+  ],
+  "src": "sleeves.png:local ankle | C01 leg",
+  "base": false,
+  "texels": 741,
+  "uv": [
+   3,
+   833
+  ]
+ },
+ "FrontReverse": {
+  "name": "FrontReverse",
+  "mode": "head",
+  "z": 14,
+  "rect": [
+   71,
+   7,
+   107,
+   40
+  ],
+  "src": "turn.png:frontal plane",
+  "base": false,
+  "texels": 587,
+  "uv": [
+   169,
+   833
+  ]
+ },
+ "PanelFrontReverse": {
+  "name": "PanelFrontReverse",
+  "mode": "torso",
+  "z": 8,
+  "rect": [
+   72,
+   34,
+   104,
+   87
+  ],
+  "src": "turn.png:frontal plane",
+  "base": false,
+  "texels": 1058,
+  "uv": [
+   335,
+   833
+  ]
+ }
+}

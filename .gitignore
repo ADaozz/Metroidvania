@@ -1,0 +1,6 @@
+.godot/
+.import/
+.export/
+export/
+*.pck
+*.tmp

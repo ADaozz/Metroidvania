@@ -1,0 +1,29 @@
+; The Ninth Knell • Marionette Study · Godot 4.7.2
+config_version=5
+
+[application]
+config/name="The Ninth Knell - Movement Starter"
+config/description="第九声钟"
+run/main_scene="res://MovementStage.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.040,0.039,0.072,1)
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/size/resizable=true
+window/vsync/vsync_mode=0
+
+[physics]
+common/physics_ticks_per_second=60
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.066,0.070,0.102,1)
+2d/snap/snap_2d_transforms_to_pixel=false
