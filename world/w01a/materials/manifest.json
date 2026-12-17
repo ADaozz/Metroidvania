@@ -1,0 +1,65 @@
+{
+  "用途": "批准样板实际使用的项目自制石材纹理的成对分层切片。样例没有原参考图、角色或测试录像。",
+  "映射": [
+    {
+      "asset": "arch-ash-course-far.png",
+      "sha256": "712e459be6c662345198dece0983dd4d6dbbf0156efec718c5b726c5ec3eb552",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-ash-course-mid.png",
+      "sha256": "8d3c0d654eafb715d06559aca1261c0ee577dc59aac64b3162e4b2d67e86e64a",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-ash-course-near.png",
+      "sha256": "973dc043b9bf755917e0a3f6c2c9afee3b931b8941bbc3f4f631c8a6bbc32f30",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-ash-course.png",
+      "sha256": "624dbb29f0c55d64831c51febf3aedcdf05eba957b6aaa30b4ef31718c8c79e1",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-n03-lime-far.png",
+      "sha256": "8e6324db6ad090754ed77abea845e4d097a74d62c36ac21a97b152ae82e6ce07",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-n03-lime-mid.png",
+      "sha256": "c091c7c498e55f809c62d4b8eaba135b5fab003537eb6bf81ba10f2791c28e3d",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-n03-lime-near.png",
+      "sha256": "757814ce5e7169b34d7febb0f027f69ca3745e9b88ba8dabf1c5d668c3b7c9fc",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-n03-lime.png",
+      "sha256": "d6d50c1e681b0a1a8bb6d497b11c1343c8b644915d86833d33eab5055207de39",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-nave-stone-far.png",
+      "sha256": "22bece9eed337ca596bfe4cd5e2781b0e8222dec8e1b770692ed15df412362cd",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-nave-stone-mid.png",
+      "sha256": "19a12d7e7a514ad058ef0625755028fc02603d61ad3967ce6011d1929580422a",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-nave-stone-near.png",
+      "sha256": "c49eb16d24c1eec3c67dc873710b0c6805a4e5d9e4b5596bf2d229b30fb36ea3",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    },
+    {
+      "asset": "arch-nave-stone.png",
+      "sha256": "7fff0cda91f269d3bd1566d59f23eab7af919f55ca2982842f6355d5c3f9e3f0",
+      "source_provenance": "项目自产 ImgGen 原子材质及其匹配法线，已转换为平铺表面资产；不是完整场景图"
+    }
+  ]
+}

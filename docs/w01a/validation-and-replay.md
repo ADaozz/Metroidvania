@@ -16,7 +16,7 @@
 
 ## 可运行的独立组件
 
-项目根目录沿用原 R9e/F8，不改变默认入口。如果本次同时纳入独立建筑样例，使用：
+项目根目录沿用原 R9e/F8，不改变默认入口。已纳入独立建筑样例，使用：
 
 ```sh
 godot --path . world/w01a/ArchitecturePreview.tscn
