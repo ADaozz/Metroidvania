@@ -19,3 +19,10 @@ The simulation runs at 60 ticks per second. Full-speed movement is 312 px/s and 
 - Two footstep WAVs, corresponding import settings, and the animation standard at `docs/2D_ANIMATION_STANDARD.md`.
 
 For source and license notes, see [ASSET-NOTICE.md](ASSET-NOTICE.md). `ASSET-SHA256SUMS.txt` records packaged asset bytes.
+
+
+### Optional constant-speed movement
+
+The original R9e movement remains the default. In the base movement scene, press **F8** to switch profiles; if you press it while moving, the change waits until you release movement and are idle. In the optional profile, **A/D** (or the arrow keys) runs at a steady 312 px/s; hold **Shift** when starting from idle to walk at 144 px/s. Release movement to stop before changing between walk and run.
+
+In the inspector, `optional_cruise_profile` can select `profiles/cruise_short_step.tres` for shorter animation strides without changing either speed. Leave `use_cruise_by_default` off to keep R9e as the default.

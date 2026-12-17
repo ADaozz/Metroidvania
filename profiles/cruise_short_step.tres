@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://CruiseProfile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+run_px_s = 312.0
+walk_px_s = 144.0
+approach_px_s2 = 2808.0
+run_hip_sway = 0.26
+run_stride_metric = 0.88
+walk_stride_metric = 0.40

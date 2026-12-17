@@ -79,9 +79,9 @@ const AIR_TRAIL=[[0.,134.,153.],[.16,134.,153.],[.40,134.,154.],[.67,129.,190.],
 const ROLLS=[[-2,-.24],[0,-.24],[1.25,-.14],[2.9,0.],
  [4.5,0.],[6.1,.13],[7.5,.31],[8.45,.46],[9.05,.55],[9.85,.69]]
 
-static func initial_phase(p) -> float:
+static func initial_phase(p,meter:float=STRIDE_PX) -> float:
     var old:Vector2=p.front
-    return clampf((CONTACT_B-old.x)/STRIDE_PX,1.8,5.5)
+    return clampf((CONTACT_B-old.x)/meter,1.8,5.5)
 
 static func stance(p,target:Vector2,roll:float,side:String,part:String) -> Dictionary:
     # The toe is on a separate bone (93% of the boot's roll). Move the
@@ -103,11 +103,11 @@ static func stance(p,target:Vector2,roll:float,side:String,part:String) -> Dicti
     var pin=p.x+p.facing*(target.x-90.+foot.x)
     return {"goal":intended,"roll":roll,"mode":part,"pin":[snappedf(pin,.001),616.-allowance],"sole_offset":allowance}
 
-static func leg_at(p,phase:float,side:String,gain:float) -> Dictionary:
+static func leg_at(p,phase:float,side:String,gain:float,meter:float=STRIDE_PX) -> Dictionary:
     var c=fposmod(phase+(HALF if side=="A" else 0.),PERIOD)
     var contact=CONTACT_A if side=="A" else CONTACT_B
     if c<OFF:
-        var x=contact-STRIDE_PX*c
+        var x=contact-meter*c
         var roll=float(p.curve(ROLLS,c)[1])*gain
         var part="heel" if c<2.05 or roll<.001 else "toe"
         return stance(p,Vector2(x,LAND),roll,side,part)
@@ -116,31 +116,56 @@ static func leg_at(p,phase:float,side:String,gain:float) -> Dictionary:
     var heel_extension=7. if side=="A" else 8.
     var settled=smoothstep(OFF+.48,OFF+3.1,c)
     var transfer_back=(1.-smoothstep(29.2,34.,c))*settled
-    var last_support=Vector2(contact-STRIDE_PX*OFF,LAND)
+    var last_support=Vector2(contact-meter*OFF,LAND)
     var toeoff=stance(p,last_support,.55*gain,side,"toe")
     var settle_from_toe=1.-smoothstep(OFF,OFF+2.2,c)
     var carry:Vector2=(toeoff.goal-last_support)*settle_from_toe
     var release_stretch=smoothstep(OFF,OFF+.83,c)*(1.-smoothstep(OFF+1.9,OFF+3.9,c))
     var swing_adjust=5.1*arrival-5.8*release_stretch if side=="A" else -1.25*release_stretch
-    var x=contact+q[1]-heel_extension*transfer_back+swing_adjust+carry.x
+    var x=contact+(q[1]-heel_extension*transfer_back+swing_adjust)*(meter/STRIDE_PX)+carry.x
     var shoe_ease=smoothstep(OFF+.52,OFF+1.65,c)*(1.-smoothstep(OFF+2.8,OFF+4.3,c)) if side=="B" else 0.
     var y=LAND-q[2]+carry.y+3.0*shoe_ease
     # Keep reach authored in screen space rather than changing bone
     # proportions. A short airborne heel arc crosses underneath its thigh.
     return {"goal":Vector2(x,y),"roll":(float(q[3])-.14*shoe_ease)*gain,"mode":"flight","pin":[]}
 
-static func update(p) -> void:
+const WALK_SUPPORT=18.6
+const WALK_A=113.
+const WALK_B=118.
+static func walk_start(boot:Vector2,scale:float)->float:
+    return clampf((WALK_B-boot.x)/(STRIDE_PX*scale),.5,6.5)
+
+static func walk_leg(p,phase:float,side:String,gain:float,metric:float)->Dictionary:
+    var c=fposmod(phase+(HALF if side=="A" else 0.),PERIOD)
+    var reach=WALK_A if side=="A" else WALK_B
+    if c<WALK_SUPPORT:
+        var roll=float(p.curve([[0.,-.12],[2.5,0.],[13.,0.],[16.,.12],[WALK_SUPPORT,.34]],c)[1])*gain
+        return stance(p,Vector2(reach-c*metric,LAND),roll,side,"heel" if c<14. else "toe")
+    var u=clampf((c-WALK_SUPPORT)/(PERIOD-WALK_SUPPORT),0.,1.)
+    var front=smoothstep(0.,1.,u)
+    var origin=Vector2(reach-WALK_SUPPORT*metric,LAND)
+    var from=stance(p,origin,.34*gain,side,"toe").goal
+    var end=stance(p,Vector2(reach,LAND),-.12*gain,side,"heel").goal
+    var foot:Vector2=from.lerp(end,front)
+    foot.y-=11.8*pow(maxf(0.,sin(PI*u)),1.35)
+    return {"goal":foot,"roll":lerpf(.34,-.12,front)*gain,"mode":"flight","pin":[]}
+
+static func update(p,kinematic:Dictionary={}) -> void:
     var a0=float(p.age)
     var setup=smoothstep(0.,9.,a0)
     if a0==0.:p.foot_track.erase("r7_prev_hip_y")
     var d=lerpf(1.05,SPEED,smoothstep(-1.,8.,a0))
     var limit=1075. if p.facing>0 else 205.
     var real=minf(d,maxf(0.,p.facing*(limit-p.x)))
-    p.x+=p.facing*real
-    p.stride+=real/STRIDE_PX
+    var cruise=not kinematic.is_empty()
+    var walking=bool(kinematic.get("walk",false))
+    var meter=STRIDE_PX*float(kinematic.get("scale",1.))
+    if cruise:real=float(kinematic.actual)
+    else:p.x+=p.facing*real
+    p.stride+=real/meter
     var cycle=fposmod(p.stride,PERIOD)
     var half=fposmod(cycle,HALF)
-    var prior=fposmod(p.stride-real/STRIDE_PX,PERIOD)
+    var prior=fposmod(p.stride-real/meter,PERIOD)
     var arm_a=p.curve(ARM,cycle*30./PERIOD)
     var arm_b=p.curve(ARM,fposmod(cycle+HALF,PERIOD)*30./PERIOD)
     var torso=p.curve(BODY,half*15./HALF)
@@ -161,13 +186,21 @@ static func update(p) -> void:
     shift+=support_arc*(3.40 if cycle<HALF else 2.60)
     p.hips=Vector2((.75*s+shift)*setup,torso[1]*setup)
     p.pitch=torso[2]*R*setup
-    p.torso_follow=setup
+    if cruise:
+        # Keep modest weight transfer across heel/brake phases without
+        # placing a fake acceleration on the torso or on the camera.
+        p.hips.x=(2.0+1.25*s)*setup if walking else (6.2+(.75*s+shift-5.4)*float(kinematic.sway))*setup
+        if walking:
+            p.hips.y=(6.0+1.15*cos(half*TAU/HALF))*setup
+            p.pitch=deg_to_rad(10.5+1.35*cos(cycle*TAU/PERIOD))*setup
+
+    p.torso_follow=setup*.45 if walking else setup
     # Coupled torso oscillators: phase is continuous across both foot
     # exchanges; shoulders lead their own arc opposite the pelvis.
     var pelvis_wave=cos(cycle*TAU/PERIOD)
     var shoulder_wave=-cos((cycle-1.5)*TAU/PERIOD)
     p.tilt=4.1*pelvis_wave*R*setup
-    p.collar=Vector2(5.2*shoulder_wave,-1.35*s)*setup
+    p.collar=Vector2(5.2*shoulder_wave,-1.35*s)*setup*(.45 if walking else 1.)
     p.torque=.11*shoulder_wave*setup
     p.width=.036*absf(shoulder_wave)*setup
     p.coil=-1.7*shoulder_wave*setup
@@ -178,7 +211,7 @@ static func update(p) -> void:
     p.impulse=(real-p.speed/60.)*.32
     p.ground_role="contact" if half<1.5 else "compress" if half<3.8 else "pass" if half<6.0 else "drive" if half<OFF else "flight"
     var float_swing=sin(PI*clampf((half-OFF)/(HALF-OFF),0.,1.))
-    p.y=-5.6*pow(float_swing,1.32)*setup
+    p.y=0. if walking else -5.6*pow(float_swing,1.32)*setup
     p.drop=(p.y-float(p.previous_run_y))*60.
     p.previous_run_y=p.y
     # Aim fists in the shoulder's local rhythm, independently of foot
@@ -186,8 +219,8 @@ static func update(p) -> void:
     var chest=Vector2(1.5*setup,(torso[1]-9.)*.40*p.load)
     p.main=C.lerp(Vector2(arm_a[1],arm_a[2])+chest,setup)
     p.alt=D.lerp(Vector2(arm_b[1]+8.,arm_b[2]+1.6)+chest,setup)
-    var a=leg_at(p,cycle,"A",setup)
-    var b=leg_at(p,cycle,"B",setup)
+    var a=walk_leg(p,cycle,"A",setup,meter) if walking else leg_at(p,cycle,"A",setup,meter)
+    var b=walk_leg(p,cycle,"B",setup,meter) if walking else leg_at(p,cycle,"B",setup,meter)
     # Body read starts from the last real pose, not the mid-loop silhouette.
     # B retains its support pin on launch. A peels off the previous print.
     if a0<9.:
@@ -213,7 +246,7 @@ static func update(p) -> void:
         var point:Vector2=p.rear if k=="A" else p.front
         var planted=(k=="A" and a.mode!="flight") or (k=="B" and b.mode!="flight")
         var local_c=fposmod(cycle+(HALF if k=="A" else 0.),PERIOD)
-        var release_load=1.-smoothstep(OFF+.44,OFF+3.1,local_c)
+        var release_load=0. if walking else 1.-smoothstep(OFF+.44,OFF+3.1,local_c)
         if planted or (local_c>=OFF and release_load>.0001):
             var kx=86. if k=="A" else 99.
             var dx=point.x-kx-p.hips.x
@@ -252,6 +285,19 @@ static func update(p) -> void:
             var dx=clampf(heel.x-hip_ref.x,-63.,63.)
             var max_drop=sqrt(64.15*64.15-dx*dx)
             heel.y=minf(heel.y,hip_ref.y+max_drop)
+        if cruise:
+            # Non-support shoe silhouette has a subpixel material margin.
+            # Leave existing planted pivots and the old profile untouched.
+            var roll=float(p.rear_roll if side=="A" else p.front_roll)
+            var wide=Vector2(7. if side=="A" else 14.,19.)
+            var back=Vector2(-5. if side=="A" else -3.,18.)
+            var heel_mark=Vector2(-3.,19.) if side=="A" else Vector2(-1.,18.)
+            var toe_joint=Vector2(4.,16.) if side=="A" else Vector2(6.,16.)
+            var toe_tip=Vector2(1.,3.) if side=="A" else Vector2(4.,3.)
+            var articulated=toe_joint.rotated(roll)+toe_tip.rotated(roll*.93)
+            var low=maxf(maxf(wide.rotated(roll).y,back.rotated(roll).y),
+                maxf(heel_mark.rotated(roll).y,articulated.y))
+            heel.y=minf(heel.y,160.-p.y-low-.18)
         var dy=clampf(heel.y-hip_ref.y,-62.,62.)
         var knee_reserve=smoothstep(OFF+.28,OFF+1.0,own_phase)*(1.-smoothstep(OFF+2.7,OFF+4.7,own_phase)) if side=="B" else 0.
         var budget=64.2-1.45*knee_reserve
@@ -268,7 +314,7 @@ static func update(p) -> void:
         "hip_y":snappedf(p.hips.y,.001),"tilt":p.tilt,"torque":p.torque,"A":[a.mode,a.pin,a.get("sole_offset",0.)],"B":[b.mode,b.pin,b.get("sole_offset",0.)],"air":snappedf(p.y,.001)}
     # Only complete flight is retargeted. Keep the last toe and prospective
     # heel on the ordinary footprint path; fade FK at both air boundaries.
-    if p.near_contact.is_empty() and a0>=11. and half>=OFF:
+    if not walking and p.near_contact.is_empty() and a0>=11. and half>=OFF:
         var t=clampf((half-OFF)/(HALF-OFF),0.,1.)
         var weight=smoothstep(.0,.19,t)*(1.-smoothstep(.58,.97,t))
         var first="A" if cycle<HALF else "B"
@@ -298,15 +344,15 @@ static func update(p) -> void:
                 upper_weight=follow[1]
                 lower_weight=follow[2]
             p.run_trace["flight_fk_"+side]=[track[1]+bias_upper*hip_projection,
-                track[2]+bias_lower*hip_projection,upper_weight,160.-p.y,lower_weight]
+                track[2]+bias_lower*hip_projection,upper_weight,160.-p.y-(.42 if cruise else 0.),lower_weight]
     if p.carrying:
         p.armed=true;p.take=1.;p.project=.97;p.edge=180.;p.slide=1.
         p.main=Vector2(116,61).lerp(Vector2(117.+5.*s,67.+5.8*s+chest.y),setup)
         p.angle=162.+12.*setup*s;p.useA=1.
     if a0>5. and (cycle<prior or (prior<HALF and cycle>=HALF)):p.sound_ids.append("step1" if cycle<HALF else "step2")
 
-static func brakes(p,t:float) -> void:
-    var runway=maxf(0.,1075.-p.base_x if p.facing>0 else p.base_x-205.)
+static func brakes(p,t:float,safe:float=INF) -> void:
+    var runway=minf(safe,maxf(0.,1075.-p.base_x if p.facing>0 else p.base_x-205.))
     # Low-speed taps should not kick forward on release. The full-speed
     # lane is unchanged exactly; shorter nudges dissipate proportionally.
     var incoming=minf(SPEED,absf(p.last_speed)/60.)

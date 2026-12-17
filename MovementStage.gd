@@ -2,6 +2,9 @@ extends Node2D
 ## A fixed-camera movement room for the approved C01 rig. No combat encounter.
 const Atmos=preload("res://Atmos.gd")
 const STEP=1./60.
+@export var use_cruise_by_default:bool=false
+@export var optional_cruise_profile:Resource=preload("res://profiles/cruise_smooth.tres")
+var toggle_pending=false
 var art
 var nave
 var hero=Node2D.new()
@@ -36,6 +39,9 @@ func _ready():
     puppet.setup(art)
     add_child(drive)
     drive.setup()
+    drive.cruise_enabled=use_cruise_by_default
+    if optional_cruise_profile!=null and optional_cruise_profile.get_script()==drive.cruise_profile.get_script():
+        drive.cruise_profile=optional_cruise_profile.duplicate()
     drive.lane_solids=nave.supports
     shadow=Atmos.contact(self,art,126.,.8)
     shadow.position=Vector2(drive.x,616.)
@@ -51,11 +57,17 @@ func _ready():
     puppet.pose(drive,0.)
 
 func _input(event):
-    if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_Q:
-        turn_queued=true
+    if event is InputEventKey and event.pressed and not event.echo:
+        if event.keycode==KEY_Q:turn_queued=true
+        if event.keycode==KEY_F8:toggle_pending=not toggle_pending
 
 func _physics_process(_dt):
     var dir=int(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-int(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
+    if toggle_pending and drive.state=="idle" and dir==0:
+        drive.cruise_enabled=not drive.cruise_enabled
+        toggle_pending=false
+        print("MOVEMENT_PROFILE ", "cruise" if drive.cruise_enabled else "reference")
+    drive.cruise_walk_request=Input.is_key_pressed(KEY_SHIFT)
     var requested="pivot" if turn_queued else ""
     turn_queued=false
     step(dir,requested)

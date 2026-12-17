@@ -4,6 +4,8 @@ extends Node
 ## This is an AnimationPlayer-driven scalar clock with shape-preserving
 ## piecewise Hermite key interpolation for the physical control handles.
 const RUN=preload("res://RunCycle.gd")
+const CRUISE=preload("res://CruiseDrive.gd")
+const PROFILE=preload("res://CruiseProfile.gd")
 const HIP=Vector2(92,77)
 const A=Vector2(67,141)
 const B=Vector2(111,141)
@@ -100,6 +102,12 @@ var veer_compact=false
 var veer_ground_speed=0.
 var veer_last={}
 var travel_proof={}
+var cruise_enabled=false
+var cruise_profile:Resource=PROFILE.new()
+var cruise_walk_request=false
+var cruise_walking=false
+var cruise_v=0.
+var cruise_clip=INF
 
 func setup():
     add_child(clock)
@@ -223,7 +231,13 @@ func breathe():
         guard_time+=1
 
 func gallop():
-    RUN.update(self)
+    if cruise_enabled:
+        var displacement=CRUISE.advance(self,cruise_profile)
+        RUN.update(self,displacement)
+        travel_proof={"mode":"cruise_walk" if cruise_walking else "cruise_run",
+            "requested":displacement.wish_px_s,"consumed":displacement.actual*60.,
+            "target":displacement.target,"blocked":displacement.hit}
+    else:RUN.update(self)
 
 func take_state():
     return {"hips":hips,"pitch":pitch,"tilt":tilt,"coil":coil,"look":look,"main":main,"alt":alt,"rear":rear,
@@ -237,7 +251,7 @@ func transition(weight):
         else:set(field,lerpf(float(previous[field]),float(new),weight))
 
 func stopping(t):
-    RUN.brakes(self,t)
+    RUN.brakes(self,t,cruise_clip if cruise_enabled else INF)
 
 func turning(t):
     var u=sin(t*PI/16.)
@@ -278,7 +292,14 @@ func enter(key):
     if key=="run":
         stride=RUN.initial_phase(self)
         previous_run_y=0.
-    if key=="brake":brake_track=run_trace.duplicate(true)
+        if cruise_enabled:
+            cruise_v=0.
+            cruise_walking=cruise_walk_request
+            if cruise_walking:stride=RUN.walk_start(previous.front,cruise_profile.walk_stride_metric)
+            else:stride=RUN.initial_phase(self,RUN.STRIDE_PX*cruise_profile.run_stride_metric)
+    if key=="brake":
+        brake_track=run_trace.duplicate(true)
+        cruise_clip=CRUISE.room(base_x,facing,lane_solids) if cruise_enabled else INF
     if key=="rest" or key=="idle":guard_time=0
     if DURATIONS.has(key):
         clock.play(key)
@@ -299,6 +320,7 @@ func tick(input_dir:int,order:String):
         pending=""
         enter("pivot")
     if input_dir>0 and x>=1075.-.001 or input_dir<0 and x<=205.+.001:input_dir=0
+    if cruise_enabled and input_dir==facing and CRUISE.room(x,facing,lane_solids)<=.001:input_dir=0
     if state in ["idle","run"]:
         if input_dir!=0 and input_dir!=facing:enter("brake" if state=="run" else "pivot")
         elif input_dir!=0:enter("run")
