@@ -26,3 +26,7 @@ For source and license notes, see [ASSET-NOTICE.md](ASSET-NOTICE.md). `ASSET-SHA
 The original R9e movement remains the default. In the base movement scene, press **F8** to switch profiles; if you press it while moving, the change waits until you release movement and are idle. In the optional profile, **A/D** (or the arrow keys) runs at a steady 312 px/s; hold **Shift** when starting from idle to walk at 144 px/s. Release movement to stop before changing between walk and run.
 
 In the inspector, `optional_cruise_profile` can select `profiles/cruise_short_step.tres` for shorter animation strides without changing either speed. Leave `use_cruise_by_default` off to keep R9e as the default.
+
+## 阶段交付 / Current milestones
+
+查看[中文阶段交付、验收边界与复现入口](docs/阶段交付与复现.md)。根项目仍是 R9e 移动样板，F8 匀速模式保留；其他试验用独立入口，不替换主场景。
