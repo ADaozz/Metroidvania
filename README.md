@@ -2,6 +2,10 @@
 
 A standalone Godot 4.7.2 movement room with the existing cathedral scene, C01 character rig and production run/brake code. This is a movement starter, not the full game or the combat prototype.
 
+## 继续开发《余火长廊》
+
+接手 Wick18C 请从 [可编辑工程 README](demos/ninth-knell-wick/18C/dev/README.md) 开始。里面有目录职责、Godot 4.7.2 运行和导出步骤，以及现行开发规范；原始提示词、设计和美术也各有目录。此入口独立于本页的 Movement Starter，不改动仓库根目录的默认场景。
+
 ## Run
 
 1. In Godot 4.7.2, import this folder's `project.godot` and let Godot import its asset sources.

@@ -1,0 +1,9 @@
+/game/.godot/
+/game/.temporary/
+/build/
+/work/
+/output/
+/evidence/
+/browser-profile/
+*.ivf
+*.log
